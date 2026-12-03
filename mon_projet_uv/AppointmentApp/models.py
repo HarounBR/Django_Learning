@@ -16,3 +16,6 @@ class Appointment(models.Model):
     #status=models.CharField(max_length=10,choices=[status.PENDING,status.CONFIRMED,status.CANCELLED],default=status.PENDING)
     doctor=models.ForeignKey('AccountApp.doctor',on_delete=models.CASCADE,null =True)
     doctor=models.ForeignKey('AccountApp.patient',on_delete=models.CASCADE,null =True)
+    class Meta:
+        verbose_name = 'Appointment'
+        verbose_name_plural = 'Appointments'

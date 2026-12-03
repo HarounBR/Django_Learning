@@ -19,6 +19,11 @@ class doctor(user):
     phone=models.CharField(max_length=8)
     licence_number=models.CharField(max_length=6,unique=True)
     speciality=models.ManyToManyField('Speciality',related_name='doctors',null =True)
+    class Meta:
+        verbose_name = 'doctor'
+        verbose_name_plural = 'doctors'
+
+
 
 class patient(user):
     phone=models.CharField(max_length=8)
@@ -34,6 +39,12 @@ class patient(user):
             )
         ],
     )
+    class Meta:
+        verbose_name = 'paatient'
+        verbose_name_plural = 'patientss'
 
 class Speciality(models.Model):
     name = models.CharField(max_length=100)
+    class Meta:
+        verbose_name = 'Speciality'
+        verbose_name_plural = 'Speciality'
